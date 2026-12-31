@@ -907,6 +907,7 @@ var DECOR = {"villas": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1892\"
 {
   const $ = i => document.getElementById(i), cv = $("ecran"), g = cv.getContext("2d"), boite = $("boite"), pan = $("pan");
   const K = {marine:"#34506a", mer:"#8db4c6", mer2:"#a8c8d4", sable:"#f2dfc1", sable2:"#eed8b4", corail:"#e3a297", rose:"#eeb9ae", menthe:"#9dbbaa", beurre:"#f5e3b0", creme:"#fffaf1", bois:"#c9a986", frite:"#f3cf7c", bec:"#f0c070", patte:"#e0a05f", aile:"#9fb3c2"};
+  const PORTES = ["#e07f70", "#f3cf6a", "#5b93bd", "#6fb29b", "#efab72", "#92c3da"];
   let niv = 1, JOURS = ["Jeudi", "Vendredi", "Samedi"], VIT = [245, 280, 315], DUREE = 21;
   let LONG = VIT.map(v => v * DUREE), TOTAL = LONG[0] + LONG[1] + LONG[2];
   // niveau 2 : elle rentre chez elle, par la forêt, la tour et la plage
@@ -999,7 +1000,9 @@ var DECOR = {"villas": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1892\"
     cabines(o) {
       if (o.z === 0) { const n = o.w / 25 | 0, x0 = -n * 12.5 + 12.5; for (let l = 0; l < 2; l++) for (let i = 0; i < n - l; i++) { const x = x0 + l * 12.5 + i * 25, y = -13 - l * 22; O(x, y, 13, "#8d6e58"); O(x, y, 10, "#d9b98f"); O(x, y, 5.5, "#c39f74"); O(x, y, 2, "#d9b98f"); } R(-o.w / 2, -58, o.w, 11, "#8d6e58"); R(-o.w / 2, -58, o.w, 4, "#7ea08e"); return; }
       if (o.z === 1) { R(-o.w / 2 + 4, -46, 4, 46, "#fff"); R(o.w / 2 - 8, -46, 4, 46, "#fff"); R(-o.w / 2 + 6, -20, o.w - 12, 20, K.bois); R(-o.w / 2 + 6, -20, o.w - 12, 4, "#dcc09d"); for (let i = 0; i < (o.w - 24) / 16; i++) O(-o.w / 2 + 14 + i * 16 - 2, -22, 5, [K.corail, K.beurre, K.menthe][i % 3]); const m = o.w / 25 | 0; for (let i = 0; i < m; i++) { const x = -o.w / 2 + i * o.w / m; g.fillStyle = i % 2 ? "#fff" : K.mer; g.beginPath(); g.moveTo(x, -58); g.lineTo(x + o.w / m + .5, -58); g.lineTo(x + o.w / m + .5, -42); g.quadraticCurveTo(x + o.w / m / 2, -34, x, -42); g.fill(); } return; }
-      const cs = [K.corail, K.mer2, K.beurre, "#b7cfc0"]; for (let i = 0; i < o.n; i++) { const x = -o.w / 2 + i * 50, c = cs[(i + o.k) % 4]; F(`M${x} 0h46l26 9h-46z`, K.bois, .35); R(x, -50, 46, 50, c); R(x + 33, -50, 13, 50, K.marine, .07); R(x + 14, -38, 18, 38, "#fff", .85); } R(-o.w / 2 - 5, -58, o.w + 6, 10, "#fff"); R(-o.w / 2 - 5, -50, o.w + 6, 2.5, K.marine, .1); },
+      const x0 = -o.w / 2, c = PORTES[o.k % 6]; F(`M${x0 - 4} 0H${o.w / 2 + 2}l26 9H${x0 + 20}z`, K.bois, .35); R(x0 - 4, -50, o.w + 4, 50, "#fbf1df");
+      for (let i = 0; i < o.n; i++) { const x = x0 + i * 50; R(x + 5, -36, 5, 24, K.marine, .6); R(x + 13, -36, 5, 24, K.marine, .6); R(x + 23, -41, 21, 41, "#fff"); R(x + 25, -39, 17, 39, c); R(x + 38, -39, 4, 39, K.marine, .1); O(x + 36, -18, 1.4, "#fff"); }
+      R(x0 - 4, -50, 4, 50, "#e6d8c0"); R(o.w / 2 - 4, -50, 4, 50, "#e6d8c0"); R(x0 - 7, -58, o.w + 10, 10, "#fff"); R(x0 - 7, -50, o.w + 10, 3, K.marine, .13); },
     pigeon(o) { const w = Math.sin(t * 15 + (o.g || 0)); F("M14 -2L34 -7L33 3L14 6z", "#7f93a6"); F("M-20 -3C-20 -14 -6 -13 4 -11C16 -9 20 -2 16 4C8 11 -12 10 -20 -3z", "#a9b9c6"); O(-19, -10, 8.5, "#8ba0b2"); F("M-26 -10L-36 -7L-26 -5z", K.bec); O(-21, -12, 2.6, "#fff"); O(-21.6, -12, 1.4, K.marine); F("M-28 -15C-26 -23 -12 -23 -11 -15z", K.marine); F("M-28 -15H-35L-33 -12H-26z", K.marine); F("M-6 -7C0 " + (-12 - w * 22) + " 14 " + (-14 - w * 26) + " 22 " + (-8 - w * 24) + "C18 -4 10 2 -2 2z", "#8ba0b2"); },
     addition(o) { const w = Math.sin(t * 13), q = Math.sin(t * 5) * 3; for (const k of [-1, 1]) F(`M${k * 14} -14C${k * 24} ${-24 - w * 9} ${k * 38} ${-20 - w * 13} ${k * 44} ${-10 - w * 15}C${k * 36} ${-6 - w * 6} ${k * 24} -2 ${k * 14} -4z`, "#fff"); F(`M-17 -34H17V${30 + q}L11 ${25 + q}L5 ${30 + q}L0 ${25 + q}L-6 ${30 + q}L-11 ${25 + q}L-17 ${30 + q}z`, K.creme); R(-17, -34, 34, 7, K.corail); for (let k = 0; k < 4; k++) { R(-11, 2 + k * 5.5, 12, 1.8, K.marine, .45); R(5, 2 + k * 5.5, 6, 1.8, K.marine, .45); } O(-6, -17, 2.4, K.marine); O(6, -17, 2.4, K.marine); L("M-10 -23L-3 -20M10 -23L3 -20M-4 -8Q0 -12 4 -8", K.marine, 2); },
     reveil(o) { const w = Math.sin(t * 40) * (o.boss ? 1.4 : 2); a(w, 0, () => { L("M-12 16L-18 25M12 16L18 25", K.marine, 5); O(-13, -21, 9, K.beurre); O(13, -21, 9, K.beurre); L("M0 -22V-28M-6 -29H6", K.marine, 3.4); O(0, 0, 23, o.eclat > 0 ? "#fff" : K.corail); O(0, 0, 17.5, K.creme); O(-6, -4, 3.4, K.marine); O(6, -4, 3.4, K.marine); L("M-11 -11L-3 -8M11 -11L3 -8", K.marine, 2.4); if (o.boss && Math.sin(t * 6) > 0) O(0, 8, 6, K.marine, 5); else L("M-6 9Q0 4 6 9", K.marine, 2.4); }); },
@@ -1172,7 +1175,7 @@ var DECOR = {"villas": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1892\"
     if (img.villas) { const w = 757, dx = (dist * .22) % w; g.globalAlpha = .72; for (let x = -dx; x < W; x += w) g.drawImage(img.villas, Math.round(x), sol - 224, w + 1, 176); g.globalAlpha = 1; }
     R(0, sol - 50, W, H, K.sable); g.fillStyle = K.sable2; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) g.lineTo(x, sol - 18 + Math.sin((x + dist * .6) / 150) * 5); g.lineTo(W + 20, H); g.fill();
     // petites cabines du fond
-    const cs = [K.corail, K.mer2, K.beurre, "#b7cfc0"]; const o = (dist * .45) % 208; for (let x = -o - 52, k = 0; x < W + 52; x += 52, k++) { R(x, sol - 62, 26, 30, cs[k % 4], .85); R(x + 18, sol - 62, 8, 30, K.marine, .06); R(x + 7, sol - 54, 11, 22, "#fff", .8); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x - 3, sol - 61); g.lineTo(x + 13, sol - 75); g.lineTo(x + 29, sol - 61); g.fill(); }
+    fondDigue(1);
     for (let x = -((dist) % 230), k = 0; x < W + 40; x += 115, k++) { R(x, sol + 24 + (k % 2) * 16, 34, 2.4, K.bois, .35); R(x + 46, sol + 40 - (k % 2) * 10, 14, 2.4, K.bois, .3); }
     if (img.escale && TOTAL - dist < W + 500) { const ew = Math.min(430, W * .86), ex = TOTAL - dist + J0() + Math.max(120, W * .34) - 40; g.drawImage(img.escale, ex, sol - ew * .633 + 4, ew, ew * .633); }
     }
@@ -1217,6 +1220,12 @@ pops.forEach(p => { g.font = '400 20px "Josefin Sans",sans-serif'; const lw = g.
     for (const w of [-52, 52]) { R(w - 15, -62, 30, 32, "#fff"); R(w - 12, -59, 24, 26, l ? "#f7dfa0" : "#6f8aa3"); R(w - 1, -59, 2, 26, "#fff"); R(w - 12, -47, 24, 2, "#fff"); }
     g.fillStyle = "#fff"; g.fillRect(-52, -80, 104, 15); g.fillStyle = K.marine; g.textAlign = "center"; g.font = '400 13px "Josefin Sans",sans-serif'; g.fillText("CHEZ LA MOUETTE", 0, -68.5);
     if (!l) { g.textAlign = "left"; for (let k = 0; k < 3; k++) { const u = (t * .4 + k / 3) % 1; g.globalAlpha = 1 - u; g.font = '400 ' + (20 + u * 18) + 'px "Josefin Sans",sans-serif'; g.fillText("z", 66 + u * 34 + Math.sin(u * 8) * 5, -70 - u * 90); } g.globalAlpha = 1; } }, 1.12); }
+  // les cabines du Touquet : dans la digue, portes de couleur par trois
+  function fondDigue(al) {
+    const y = sol - 66, h = 34, per = 6 * 74, o = (dist * .45) % per; g.save(); g.globalAlpha = al; g.fillStyle = "#fbf1df"; g.fillRect(0, y, W, h);
+    for (let x = -o, k = 0; x < W; x += 74, k++) { for (let i = 0; i < 3; i++) { g.globalAlpha = .32 * al; g.fillStyle = K.marine; g.fillRect(x + i * 22 + 4, y + 11, 3, 15); g.globalAlpha = .58 * al; g.fillStyle = PORTES[k % 6]; g.fillRect(x + i * 22 + 10, y + 7, 12, h - 7); } g.globalAlpha = al; g.fillStyle = "#e6d8c0"; g.fillRect(x + 67, y + 5, 5, h - 5); }
+    g.fillStyle = "#fff"; g.fillRect(0, y - 1, W, 6); for (let x = -((dist * .45) % 18); x < W; x += 18) g.fillRect(x, y - 9, 1.6, 8); g.fillRect(0, y - 9, W, 1.8); g.globalAlpha = .12 * al; g.fillStyle = K.marine; g.fillRect(0, y + 5, W, 2); g.restore();
+  }
   function decor2(q) {
     const f = fondu(q, 0), v = fondu(q, 1), b = fondu(q, 2), jour2 = Math.max(0, Math.min(1, q - 2)), et = Math.max(0, Math.min(1, 2.2 - q));
     for (let k = 0; k < 34; k++) O((k * 137.5) % W, (k * 53) % (sol * .5) + 24, 1.6, "#fff", 0, et * (.5 + .4 * Math.sin(t * 2 + k)));
@@ -1230,7 +1239,7 @@ pops.forEach(p => { g.font = '400 20px "Josefin Sans",sans-serif'; const lw = g.
     const qa = q < 1 ? Math.max(0, (q - .94) / .06) : q < 2 ? 1 + Math.max(0, (q - 1.94) / .06) : 2, i = Math.min(1, qa | 0), m = qa - i, S1 = [RGB.foret, RGB.ville, RGB.sable], S2 = [RGB.foret2, RGB.ville2, RGB.sable2];
     R(0, sol - 46, W, H, mel(S1[i], S1[i + 1], m)); g.fillStyle = mel(S2[i], S2[i + 1], m); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) g.lineTo(x, sol - 18 + (qa === 1 ? 0 : Math.sin((x + dist * .6) / 150) * 5)); g.lineTo(W + 20, H); g.fill();
     if (v > 0) { const o = dist * .7, k0 = Math.floor(o / 260) - 1; for (let k = k0; k * 260 - o < W + 60; k++) { const x = k * 260 - o; R(x, sol - 128, 4, 100, K.marine, v); O(x + 2, sol - 134, 26, K.beurre, 0, .25 * v); O(x + 2, sol - 134, 8, "#fbeec0", 0, v); R(x - 6, sol - 125, 16, 3, K.marine, v); } }
-    if (b > 0) { const cs = [K.corail, K.mer2, K.beurre, "#b7cfc0"], o = (dist * .45) % 208; g.save(); g.globalAlpha = b; for (let x = -o - 52, k = 0; x < W + 52; x += 52, k++) { R(x, sol - 62, 26, 30, cs[k % 4], .85 * b); R(x + 7, sol - 54, 11, 22, "#fff", .8 * b); g.globalAlpha = b; g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x - 3, sol - 61); g.lineTo(x + 13, sol - 75); g.lineTo(x + 29, sol - 61); g.fill(); } g.restore(); }
+    if (b > 0) { fondDigue(b); }
     if (f > 0) { const o = dist, k0 = Math.floor(o / 96) - 1; for (let k = k0; k * 96 - o < W + 40; k++) { const x = k * 96 - o; L("M" + x.toFixed(1) + " " + (sol + 26 + (k & 1) * 14) + "q3 -9 1 -14m2 14q5 -7 8 -9m-13 9q-4 -7 -8 -8", "#6d9580", 2.4); } }
     else for (let x = -(dist % 230), k = 0; x < W + 40; x += 115, k++) { R(x, sol + 24 + (k % 2) * 16, 34, 2.4, K.bois, .35); R(x + 46, sol + 40 - (k % 2) * 10, 14, 2.4, K.bois, .3); }
     if (TOTAL - dist < W + 500) maison(TOTAL - dist + J0() + 160);
